@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- 100% front-end demo: visit requests and applications are stored in browser localStorage via src/lib/requests-store.ts (useSyncExternalStore) — the user explicitly asked for no backend.
+- Listing data lives in src/lib/listings.ts; listing photos are generated images in public/img.
+- Search filters live in the URL search params of / so results are shareable.
