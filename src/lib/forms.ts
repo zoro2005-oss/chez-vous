@@ -5,13 +5,19 @@ const phone = z
   .trim()
   .regex(/^(\+33\s?|0)[1-9](\s?\d{2}){4}$/, { message: "Numéro invalide (ex. 06 12 34 56 78)" });
 
-const today = () => new Date().toISOString().slice(0, 10);
+export const todayISO = () => {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
 
 export const visitSchema = z.object({
   date: z
     .string()
     .min(1, { message: "Choisissez une date" })
-    .refine((d) => d >= today(), { message: "La date doit être aujourd'hui ou plus tard" }),
+    .refine((d) => d >= todayISO(), { message: "La date doit être aujourd'hui ou plus tard" }),
   time: z.string().min(1, { message: "Choisissez un créneau" }),
   name: z.string().trim().min(2, { message: "Indiquez votre nom complet" }).max(100),
   email: z.string().trim().email({ message: "Adresse e-mail invalide" }).max(255),
@@ -34,7 +40,7 @@ export const applicationSchema = z.object({
   moveIn: z
     .string()
     .min(1, { message: "Choisissez une date d'emménagement" })
-    .refine((d) => d >= today(), { message: "La date doit être dans le futur" }),
+    .refine((d) => d >= todayISO(), { message: "La date doit être dans le futur" }),
   consent: z.literal("oui", { message: "Vous devez accepter le traitement de vos données" }),
 });
 

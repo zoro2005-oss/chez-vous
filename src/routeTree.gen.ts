@@ -10,11 +10,23 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DemandesRouteImport } from './routes/demandes'
+import { Route as FavorisRouteImport } from './routes/favoris'
 import { Route as AnnoncesIdRouteImport } from './routes/annonces.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemandesRoute = DemandesRouteImport.update({
+  id: '/demandes',
+  path: '/demandes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavorisRoute = FavorisRouteImport.update({
+  id: '/favoris',
+  path: '/favoris',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnnoncesIdRoute = AnnoncesIdRouteImport.update({
@@ -25,27 +37,35 @@ const AnnoncesIdRoute = AnnoncesIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/demandes': typeof DemandesRoute
+  '/favoris': typeof FavorisRoute
   '/annonces/$id': typeof AnnoncesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/demandes': typeof DemandesRoute
+  '/favoris': typeof FavorisRoute
   '/annonces/$id': typeof AnnoncesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/demandes': typeof DemandesRoute
+  '/favoris': typeof FavorisRoute
   '/annonces/$id': typeof AnnoncesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/annonces/$id'
+  fullPaths: '/' | '/demandes' | '/favoris' | '/annonces/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/annonces/$id'
-  id: '__root__' | '/' | '/annonces/$id'
+  to: '/' | '/demandes' | '/favoris' | '/annonces/$id'
+  id: '__root__' | '/' | '/demandes' | '/favoris' | '/annonces/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DemandesRoute: typeof DemandesRoute
+  FavorisRoute: typeof FavorisRoute
   AnnoncesIdRoute: typeof AnnoncesIdRoute
 }
 
@@ -56,6 +76,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demandes': {
+      id: '/demandes'
+      path: '/demandes'
+      fullPath: '/demandes'
+      preLoaderRoute: typeof DemandesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favoris': {
+      id: '/favoris'
+      path: '/favoris'
+      fullPath: '/favoris'
+      preLoaderRoute: typeof FavorisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/annonces/$id': {
@@ -70,6 +104,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DemandesRoute: DemandesRoute,
+  FavorisRoute: FavorisRoute,
   AnnoncesIdRoute: AnnoncesIdRoute,
 }
 export const routeTree = rootRouteImport

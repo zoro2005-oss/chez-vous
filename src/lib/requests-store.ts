@@ -2,14 +2,38 @@ import { useSyncExternalStore } from "react";
 
 export type RequestKind = "visite" | "dossier";
 
-export interface StoredRequest {
-  id: string;
-  kind: RequestKind;
+export interface VisitRequestData {
+  date: string;
+  time: string;
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+}
+
+export interface ApplicationRequestData {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  situation: string;
+  income: string;
+  guarantor: string;
+  moveIn: string;
+}
+
+export type RequestPayload =
+  { kind: "visite"; data: VisitRequestData } | { kind: "dossier"; data: ApplicationRequestData };
+
+export type NewRequest = {
   listingId: string;
   listingTitle: string;
+} & RequestPayload;
+
+export type StoredRequest = {
+  id: string;
   createdAt: string;
-  data: Record<string, string>;
-}
+} & NewRequest;
 
 const KEY = "nido:requests";
 const listeners = new Set<() => void>();
@@ -19,7 +43,8 @@ const EMPTY: StoredRequest[] = [];
 function read(): StoredRequest[] {
   if (cache) return cache;
   try {
-    cache = JSON.parse(localStorage.getItem(KEY) ?? "[]") as StoredRequest[];
+    const parsed = JSON.parse(localStorage.getItem(KEY) ?? "[]") as unknown;
+    cache = Array.isArray(parsed) ? (parsed as StoredRequest[]) : [];
   } catch {
     cache = [];
   }
@@ -28,33 +53,37 @@ function read(): StoredRequest[] {
 
 function write(next: StoredRequest[]) {
   cache = next;
-  localStorage.setItem(KEY, JSON.stringify(next));
-  listeners.forEach((l) => l());
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {
+    // Storage can be unavailable (private mode); state still updates in memory.
+  }
+  listeners.forEach((listener) => listener());
 }
 
-export function addRequest(r: Omit<StoredRequest, "id" | "createdAt">) {
-  write([{ ...r, id: crypto.randomUUID(), createdAt: new Date().toISOString() }, ...read()]);
+export function addRequest(request: NewRequest) {
+  write([{ ...request, id: crypto.randomUUID(), createdAt: new Date().toISOString() }, ...read()]);
 }
 
 export function removeRequest(id: string) {
-  write(read().filter((r) => r.id !== id));
+  write(read().filter((request) => request.id !== id));
 }
 
 export function clearRequests() {
   write([]);
 }
 
-function subscribe(cb: () => void) {
-  listeners.add(cb);
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === KEY) {
+function subscribe(callback: () => void) {
+  listeners.add(callback);
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === KEY) {
       cache = null;
-      cb();
+      callback();
     }
   };
   window.addEventListener("storage", onStorage);
   return () => {
-    listeners.delete(cb);
+    listeners.delete(callback);
     window.removeEventListener("storage", onStorage);
   };
 }

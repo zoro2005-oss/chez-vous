@@ -56,7 +56,14 @@ export const listings: Listing[] = [
     furnished: true,
     availableFrom: "2027-01-05",
     images: [I.studio, I.cuisine, I.facade],
-    amenities: ["Wi-Fi fibre", "Lave-linge", "Parquet", "Double vitrage", "Cuisine équipée", "Ascenseur"],
+    amenities: [
+      "Wi-Fi fibre",
+      "Lave-linge",
+      "Parquet",
+      "Double vitrage",
+      "Cuisine équipée",
+      "Ascenseur",
+    ],
     description:
       "Studio entièrement rénové, orienté sud, avec parquet en point de Hongrie et grande fenêtre sur cour calme. Coin nuit séparé, cuisine équipée (plaques induction, four, réfrigérateur) et salle d'eau avec douche à l'italienne.",
     transport: ["Métro 8 – Filles du Calvaire (3 min)", "Métro 3 – Temple (6 min)"],
@@ -100,14 +107,36 @@ export const listings: Listing[] = [
     furnished: true,
     availableFrom: "2026-12-10",
     images: [I.chambre, I.salon, I.cuisine],
-    amenities: ["Wi-Fi fibre", "Lave-vaisselle", "Lave-linge", "Terrasse partagée", "Ménage parties communes", "Bureau"],
+    amenities: [
+      "Wi-Fi fibre",
+      "Lave-vaisselle",
+      "Lave-linge",
+      "Terrasse partagée",
+      "Ménage parties communes",
+      "Bureau",
+    ],
     description:
       "Chambre meublée de 14 m² dans une maison bordelaise de 110 m² partagée à 4. Grand salon, cuisine entièrement équipée et terrasse ensoleillée. Ambiance détendue, dîners partagés le dimanche.",
     transport: ["Tram B – Chartrons (4 min)", "V³ station au pied de l'immeuble"],
     roommates: [
-      { name: "Camille", age: 26, occupation: "UX designer", bio: "Amatrice de yoga et de brunchs, souvent en télétravail le lundi." },
-      { name: "Yanis", age: 24, occupation: "Étudiant en master d'œnologie", bio: "Cuisinier du dimanche, toujours partant pour une sortie vélo." },
-      { name: "Léa", age: 28, occupation: "Infirmière", bio: "Horaires décalés, calme et organisée, adore les jeux de société." },
+      {
+        name: "Camille",
+        age: 26,
+        occupation: "UX designer",
+        bio: "Amatrice de yoga et de brunchs, souvent en télétravail le lundi.",
+      },
+      {
+        name: "Yanis",
+        age: 24,
+        occupation: "Étudiant en master d'œnologie",
+        bio: "Cuisinier du dimanche, toujours partant pour une sortie vélo.",
+      },
+      {
+        name: "Léa",
+        age: 28,
+        occupation: "Infirmière",
+        bio: "Horaires décalés, calme et organisée, adore les jeux de société.",
+      },
     ],
   },
   {
@@ -171,13 +200,30 @@ export const listings: Listing[] = [
     furnished: true,
     availableFrom: "2026-12-20",
     images: [I.chambre, I.salon, I.cuisine, I.facade],
-    amenities: ["Wi-Fi fibre", "Salle de bain privative", "Lave-linge", "Sèche-linge", "Ascenseur", "Balcon filant"],
+    amenities: [
+      "Wi-Fi fibre",
+      "Salle de bain privative",
+      "Lave-linge",
+      "Sèche-linge",
+      "Ascenseur",
+      "Balcon filant",
+    ],
     description:
       "Chambre de 16 m² avec salle de bain privative dans un appartement de 85 m² entièrement rénové par un architecte. Séjour avec balcon filant, cuisine américaine. Colocation à 3, assurance et abonnements inclus.",
     transport: ["Métro 2 – Rome (3 min)", "Ligne 14 – Pont Cardinet (8 min)"],
     roommates: [
-      { name: "Hugo", age: 29, occupation: "Développeur web", bio: "Fan de jazz et de cuisine italienne, rarement à la maison le week-end." },
-      { name: "Inès", age: 27, occupation: "Chargée de communication", bio: "Sociable, coureuse matinale, aime organiser des soirées films." },
+      {
+        name: "Hugo",
+        age: 29,
+        occupation: "Développeur web",
+        bio: "Fan de jazz et de cuisine italienne, rarement à la maison le week-end.",
+      },
+      {
+        name: "Inès",
+        age: 27,
+        occupation: "Chargée de communication",
+        bio: "Sociable, coureuse matinale, aime organiser des soirées films.",
+      },
     ],
   },
   {
@@ -224,11 +270,241 @@ export const listings: Listing[] = [
       "Maison lilloise typique partagée à 5 avec jardin. Chambre meublée de 12 m², deux salles de bains, grande cuisine conviviale. À deux pas du marché de Wazemmes.",
     transport: ["Métro 1 – Gambetta (5 min)", "Université Lille (15 min)"],
     roommates: [
-      { name: "Théo", age: 21, occupation: "Étudiant en droit", bio: "Calme en semaine, joue de la guitare (avec casque !)." },
-      { name: "Sarah", age: 22, occupation: "Étudiante en architecture", bio: "Créative, passionnée de plantes et de photo argentique." },
-      { name: "Malik", age: 23, occupation: "Alternant en marketing", bio: "Sportif, s'occupe volontiers du potager." },
-      { name: "Chloé", age: 20, occupation: "Étudiante en médecine", bio: "Studieuse mais toujours là pour un café." },
+      {
+        name: "Théo",
+        age: 21,
+        occupation: "Étudiant en droit",
+        bio: "Calme en semaine, joue de la guitare (avec casque !).",
+      },
+      {
+        name: "Sarah",
+        age: 22,
+        occupation: "Étudiante en architecture",
+        bio: "Créative, passionnée de plantes et de photo argentique.",
+      },
+      {
+        name: "Malik",
+        age: 23,
+        occupation: "Alternant en marketing",
+        bio: "Sportif, s'occupe volontiers du potager.",
+      },
+      {
+        name: "Chloé",
+        age: 20,
+        occupation: "Étudiante en médecine",
+        bio: "Studieuse mais toujours là pour un café.",
+      },
     ],
+  },
+  {
+    id: "studio-sainte-anne-rennes",
+    title: "Studio cosy près de Sainte-Anne",
+    type: "studio",
+    city: "Rennes",
+    district: "Centre – Sainte-Anne",
+    address: "Rue de la Chalotais, 35000 Rennes",
+    rent: 480,
+    charges: 40,
+    deposit: 960,
+    fees: 220,
+    surface: 18,
+    rooms: 1,
+    floor: "2e étage",
+    furnished: true,
+    availableFrom: "2027-01-10",
+    images: [I.studio, I.cuisine, I.facade],
+    amenities: ["Wi-Fi fibre", "Kitchenette", "Lave-linge", "Parquet", "Digicode"],
+    description:
+      "Petit studio bien agencé au calme, à deux pas de la place Sainte-Anne. Kitchenette avec plaques et réfrigérateur, salle d'eau avec douche, rangements intégrés. Idéal pour un étudiant ou un jeune actif.",
+    transport: ["Métro A – Sainte-Anne (3 min)", "Gare de Rennes (10 min à pied)"],
+  },
+  {
+    id: "t2-antigone-montpellier",
+    title: "T2 lumineux – Antigone",
+    type: "appartement",
+    city: "Montpellier",
+    district: "Antigone",
+    address: "Avenue du Pirée, 34000 Montpellier",
+    rent: 720,
+    charges: 70,
+    deposit: 720,
+    fees: 420,
+    surface: 42,
+    rooms: 2,
+    floor: "4e étage avec ascenseur",
+    furnished: false,
+    availableFrom: "2027-02-01",
+    images: [I.salon, I.chambre, I.cuisine],
+    amenities: ["Balcon", "Ascenseur", "Climatisation", "Cuisine équipée", "Parking"],
+    description:
+      "Appartement de 42 m² exposé sud avec balcon et vue dégagée sur les jardins d'Antigone. Séjour avec cuisine ouverte, chambre avec placard, salle de bains. Place de parking en sous-sol incluse.",
+    transport: ["Tram 1 – Antigone (2 min)", "Tram 4 – Place de l'Europe (6 min)"],
+  },
+  {
+    id: "coloc-krutenau-strasbourg",
+    title: "Chambre meublée – Krutenau",
+    type: "colocation",
+    city: "Strasbourg",
+    district: "Krutenau",
+    address: "Rue de Zurich, 67000 Strasbourg",
+    rent: 450,
+    charges: 55,
+    deposit: 450,
+    fees: 0,
+    surface: 15,
+    rooms: 4,
+    floor: "2e étage sans ascenseur",
+    furnished: true,
+    availableFrom: "2026-12-18",
+    images: [I.chambre, I.salon, I.cuisine],
+    amenities: ["Wi-Fi fibre", "Lave-vaisselle", "Lave-linge", "Bureau", "Cave", "Local vélos"],
+    description:
+      "Chambre de 15 m² dans un appartement lumineux de 90 m² au cœur de la Krutenau. Cuisine équipée, salon spacieux et deux salles de bains. Colocation à 4, ambiance tranquille et respectueuse.",
+    transport: ["Tram B – Krutenau (3 min)", "Université de Strasbourg (8 min)"],
+    roommates: [
+      {
+        name: "Élodie",
+        age: 25,
+        occupation: "Chargée de projet culturel",
+        bio: "Sort souvent au théâtre, adore cuisiner des plats veggie à partager.",
+      },
+      {
+        name: "Maxence",
+        age: 27,
+        occupation: "Doctorant en histoire",
+        bio: "Plutôt discret, passe ses week-ends à la bibliothèque ou à vélo.",
+      },
+      {
+        name: "Nour",
+        age: 23,
+        occupation: "Étudiante en design",
+        bio: "Créative et sociable, toujours partante pour un marché ou une expo.",
+      },
+    ],
+  },
+  {
+    id: "studio-port-nice",
+    title: "Studio avec vue – Quartier du Port",
+    type: "studio",
+    city: "Nice",
+    district: "Port",
+    address: "Rue Bavastro, 06300 Nice",
+    rent: 690,
+    charges: 60,
+    deposit: 1380,
+    fees: 350,
+    surface: 22,
+    rooms: 1,
+    floor: "3e étage avec ascenseur",
+    furnished: true,
+    availableFrom: "2027-01-20",
+    images: [I.studio, I.cuisine, I.facade],
+    amenities: ["Climatisation", "Wi-Fi", "Cuisine équipée", "Ascenseur", "Vue mer"],
+    description:
+      "Studio meublé de 22 m² avec balconnet et vue sur les toits du Port. Climatisation, cuisine équipée et salle d'eau récente. Immeuble bien entretenu, à quelques minutes de la promenade.",
+    transport: ["Tram 2 – Port Lympia (4 min)", "Ligne d'azur 30 (1 min)"],
+  },
+  {
+    id: "t3-championnet-grenoble",
+    title: "T3 avec balcon – Championnet",
+    type: "appartement",
+    city: "Grenoble",
+    district: "Championnet",
+    address: "Rue de Strasbourg, 38000 Grenoble",
+    rent: 940,
+    charges: 110,
+    deposit: 940,
+    fees: 540,
+    surface: 63,
+    rooms: 3,
+    floor: "1er étage",
+    furnished: false,
+    availableFrom: "2027-02-15",
+    images: [I.salon, I.chambre, I.cuisine, I.facade],
+    amenities: ["Balcon", "Cave", "Chauffage individuel", "Parquet", "Interphone"],
+    description:
+      "Appartement de 63 m² traversant avec balcon côté cour. Deux chambres, séjour avec parquet, cuisine indépendante et salle de bains. Chauffage individuel récent, charges maîtrisées.",
+    transport: ["Tram E – Vallier Catane (4 min)", "Gare de Grenoble (12 min à pied)"],
+  },
+  {
+    id: "coloc-lafayette-angers",
+    title: "Chambre en colocation – Lafayette",
+    type: "colocation",
+    city: "Angers",
+    district: "Lafayette",
+    address: "Rue de la Roë, 49000 Angers",
+    rent: 390,
+    charges: 45,
+    deposit: 390,
+    fees: 0,
+    surface: 13,
+    rooms: 3,
+    floor: "Maison",
+    furnished: true,
+    availableFrom: "2027-01-05",
+    images: [I.chambre, I.cuisine, I.salon],
+    amenities: ["Wi-Fi", "Jardin", "Lave-linge", "Cuisine équipée", "Bureau"],
+    description:
+      "Chambre meublée de 13 m² dans une maison de ville avec jardin. Cuisine conviviale, salon partagé et deux salles d'eau. Colocation à 3, idéale pour un premier logement à Angers.",
+    transport: ["Tram A – Lafayette (2 min)", "Gare d'Angers Saint-Laud (9 min)"],
+    roommates: [
+      {
+        name: "Quentin",
+        age: 24,
+        occupation: "Alternant en informatique",
+        bio: "Geek assumé, bricoleur du dimanche et grand amateur de jeux de plateau.",
+      },
+      {
+        name: "Amandine",
+        age: 26,
+        occupation: "Professeure des écoles",
+        bio: "Organisée et de bonne humeur, profite du jardin dès qu'il fait beau.",
+      },
+    ],
+  },
+  {
+    id: "studio-pouilly-dijon",
+    title: "Studio rénové – Pouilly",
+    type: "studio",
+    city: "Dijon",
+    district: "Pouilly",
+    address: "Rue du Docteur Lavalle, 21000 Dijon",
+    rent: 455,
+    charges: 35,
+    deposit: 910,
+    fees: 200,
+    surface: 20,
+    rooms: 1,
+    floor: "3e étage",
+    furnished: true,
+    availableFrom: "2027-03-01",
+    images: [I.studio, I.facade],
+    amenities: ["Wi-Fi", "Kitchenette", "Lave-linge", "Double vitrage", "Digicode"],
+    description:
+      "Studio entièrement rénové avec kitchenette équipée et coin nuit bien séparé. Double vitrage, chauffage individuel et rangements optimisés. À proximité immédiate du tram et des commerces.",
+    transport: ["Tram T2 – Pouilly (1 min)", "Université de Bourgogne (10 min)"],
+  },
+  {
+    id: "t2-cathedrale-reims",
+    title: "T2 proche cathédrale",
+    type: "appartement",
+    city: "Reims",
+    district: "Centre – Cathédrale",
+    address: "Rue Libergier, 51100 Reims",
+    rent: 680,
+    charges: 65,
+    deposit: 680,
+    fees: 380,
+    surface: 40,
+    rooms: 2,
+    floor: "2e étage avec ascenseur",
+    furnished: false,
+    availableFrom: "2027-02-10",
+    images: [I.salon, I.chambre, I.cuisine],
+    amenities: ["Ascenseur", "Cave", "Cuisine équipée", "Parquet", "Interphone"],
+    description:
+      "Charmant T2 au centre-ville, à deux pas de la cathédrale et de la place Drouet-d'Erlon. Séjour avec parquet, cuisine équipée, chambre calme côté cour et cave en sous-sol.",
+    transport: ["Tram B – Opéra (3 min)", "Gare de Reims (8 min à pied)"],
   },
 ];
 
@@ -245,9 +521,26 @@ export const totalRent = (l: Listing) => l.rent + l.charges;
 export const getListing = (id: string) => listings.find((l) => l.id === id);
 
 export const formatDate = (iso: string) =>
-  new Date(iso + "T00:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  new Date(iso + "T00:00:00").toLocaleDateString("fr-FR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 
 export const euro = (n: number) => `${n.toLocaleString("fr-FR")} €`;
+
+export type SortKey = "recommande" | "price-asc" | "price-desc" | "surface-desc" | "available-asc";
+
+export const sortLabels: Record<SortKey, string> = {
+  recommande: "Recommandés",
+  "price-asc": "Prix croissant",
+  "price-desc": "Prix décroissant",
+  "surface-desc": "Plus grande surface",
+  "available-asc": "Disponibilité la plus proche",
+};
+
+export const isSortKey = (value: unknown): value is SortKey =>
+  typeof value === "string" && value in sortLabels;
 
 export interface Filters {
   q?: string;
@@ -256,6 +549,7 @@ export interface Filters {
   maxBudget?: number;
   availableBy?: string;
   furnished?: boolean;
+  sort?: SortKey;
 }
 
 export function filterListings(all: Listing[], f: Filters): Listing[] {
@@ -271,4 +565,20 @@ export function filterListings(all: Listing[], f: Filters): Listing[] {
     }
     return true;
   });
+}
+
+export function sortListings(all: Listing[], sort: SortKey = "recommande"): Listing[] {
+  const next = [...all];
+  switch (sort) {
+    case "price-asc":
+      return next.sort((a, b) => totalRent(a) - totalRent(b));
+    case "price-desc":
+      return next.sort((a, b) => totalRent(b) - totalRent(a));
+    case "surface-desc":
+      return next.sort((a, b) => b.surface - a.surface);
+    case "available-asc":
+      return next.sort((a, b) => a.availableFrom.localeCompare(b.availableFrom));
+    default:
+      return next;
+  }
 }
