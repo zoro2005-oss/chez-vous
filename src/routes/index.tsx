@@ -1,8 +1,11 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
 import {
   ArrowRight,
   CalendarCheck,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   FileCheck2,
   MapPin,
@@ -14,6 +17,7 @@ import {
 } from "lucide-react";
 import { ListingCard } from "@/components/ListingCard";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import {
   cities,
   filterListings,
@@ -43,6 +47,8 @@ export const Route = createFileRoute("/")({
     const b = Number(s["maxBudget"]);
     if (Number.isFinite(b) && b > 0) out.maxBudget = b;
     if (s["furnished"] === true || s["furnished"] === "true") out.furnished = true;
+    const p = Number(s["page"]);
+    if (Number.isInteger(p) && p > 0) out.page = p;
     return out;
   },
   head: () => ({
@@ -66,6 +72,7 @@ export const Route = createFileRoute("/")({
 });
 
 const fieldCls = "field text-sm focus-visible:outline-hidden";
+const PAGE_SIZE = 6;
 
 const averageRent = Math.round(
   listings.reduce((sum, l) => sum + totalRent(l), 0) / listings.length,
@@ -75,10 +82,24 @@ function Index() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/" });
   const results = sortListings(filterListings(listings, search), search.sort);
+  const totalPages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
+  const page = Math.min(Math.max(1, search.page ?? 1), totalPages);
+  const visible = results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+
+  useEffect(() => {
+    if (search.page !== undefined && search.page !== page) {
+      navigate({ search: { ...search, page }, replace: true, resetScroll: false });
+    }
+  }, [navigate, page, search]);
+
   const update = (patch: { [K in keyof Filters]?: Filters[K] | undefined }) =>
     navigate({
       search: (prev) => {
         const next: Record<string, unknown> = { ...prev, ...patch };
+        const nextPage = patch.page ?? 1;
+        if (nextPage > 1) next["page"] = nextPage;
+        else delete next["page"];
         for (const k of Object.keys(next))
           if (next[k] === undefined || next[k] === "" || next[k] === false) delete next[k];
         return next as Filters;
@@ -86,7 +107,8 @@ function Index() {
       replace: true,
       resetScroll: false,
     });
-  const active = Object.keys(search).length > 0;
+  const goToPage = (next: number) => update({ page: next });
+  const active = Object.keys(search).some((key) => key !== "page");
 
   return (
     <>
@@ -286,17 +308,60 @@ function Index() {
             secteur.
           </div>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {results.map((l, i) => (
-              <div
-                key={l.id}
-                className="animate-in fade-in slide-in-from-bottom-2 fill-mode-both"
-                style={{ animationDelay: `${i * 60}ms` }}
+          <>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {visible.map((l, i) => (
+                <div
+                  key={l.id}
+                  className="animate-in fade-in slide-in-from-bottom-2 fill-mode-both"
+                  style={{ animationDelay: `${i * 60}ms` }}
+                >
+                  <ListingCard listing={l} priority={i < 3 && page === 1} />
+                </div>
+              ))}
+            </div>
+            {totalPages > 1 && (
+              <nav
+                className="mt-8 flex flex-wrap items-center justify-center gap-2"
+                aria-label="Pagination des annonces"
               >
-                <ListingCard listing={l} priority={i < 3} />
-              </div>
-            ))}
-          </div>
+                <button
+                  type="button"
+                  onClick={() => goToPage(page - 1)}
+                  disabled={page === 1}
+                  className="glass-subtle inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5 disabled:pointer-events-none disabled:opacity-40"
+                >
+                  <ChevronLeft className="size-4" /> Précédent
+                </button>
+                <div className="flex items-center gap-1.5">
+                  {pages.map((p) => (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => goToPage(p)}
+                      aria-current={p === page ? "page" : undefined}
+                      className={cn(
+                        "grid size-10 place-items-center rounded-full text-sm font-semibold transition-colors",
+                        p === page
+                          ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25"
+                          : "glass-subtle text-foreground hover:bg-foreground/5",
+                      )}
+                    >
+                      {p}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => goToPage(page + 1)}
+                  disabled={page === totalPages}
+                  className="glass-subtle inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5 disabled:pointer-events-none disabled:opacity-40"
+                >
+                  Suivant <ChevronRight className="size-4" />
+                </button>
+              </nav>
+            )}
+          </>
         )}
       </section>
 

@@ -562,6 +562,7 @@ export interface Filters {
   availableBy?: string;
   furnished?: boolean;
   sort?: SortKey;
+  page?: number;
 }
 
 export function filterListings(all: Listing[], f: Filters): Listing[] {
