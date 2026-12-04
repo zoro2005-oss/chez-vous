@@ -13,6 +13,7 @@ import { Heart, Home, Search } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
 import { RequestsDrawer } from "@/components/RequestsDrawer";
 import { SearchDialog } from "@/components/SearchDialog";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { MobileNav } from "@/components/MobileNav";
 import { openSearch } from "@/lib/search-store";
@@ -231,6 +232,7 @@ function RootComponent() {
         </div>
       </footer>
 
+      <ScrollToTop />
       <MobileNav />
       <SearchDialog />
       <Toaster richColors position="top-center" />
