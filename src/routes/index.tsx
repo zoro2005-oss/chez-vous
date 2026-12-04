@@ -322,18 +322,33 @@ function Index() {
             </div>
             {totalPages > 1 && (
               <nav
-                className="mt-8 flex flex-wrap items-center justify-center gap-2"
+                className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center"
                 aria-label="Pagination des annonces"
               >
-                <button
-                  type="button"
-                  onClick={() => goToPage(page - 1)}
-                  disabled={page === 1}
-                  className="glass-subtle inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5 disabled:pointer-events-none disabled:opacity-40"
-                >
-                  <ChevronLeft className="size-4" /> Précédent
-                </button>
-                <div className="flex items-center gap-1.5">
+                <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:contents">
+                  <button
+                    type="button"
+                    onClick={() => goToPage(page - 1)}
+                    disabled={page === 1}
+                    className="glass-subtle inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5 disabled:pointer-events-none disabled:opacity-40"
+                  >
+                    <ChevronLeft className="size-4" />{" "}
+                    <span className="hidden sm:inline">Précédent</span>
+                    <span className="sm:hidden">Préc.</span>
+                  </button>
+                  <p className="text-sm font-medium text-muted-foreground sm:hidden">
+                    Page {page} / {totalPages}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => goToPage(page + 1)}
+                    disabled={page === totalPages}
+                    className="glass-subtle inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5 disabled:pointer-events-none disabled:opacity-40 sm:hidden"
+                  >
+                    Suiv. <ChevronRight className="size-4" />
+                  </button>
+                </div>
+                <div className="flex w-full items-center justify-center gap-1.5 overflow-x-auto px-1 pb-1 sm:w-auto sm:overflow-visible sm:p-0">
                   {pages.map((p) => (
                     <button
                       key={p}
@@ -341,7 +356,7 @@ function Index() {
                       onClick={() => goToPage(p)}
                       aria-current={p === page ? "page" : undefined}
                       className={cn(
-                        "grid size-10 place-items-center rounded-full text-sm font-semibold transition-colors",
+                        "grid size-10 shrink-0 place-items-center rounded-full text-sm font-semibold transition-colors",
                         p === page
                           ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25"
                           : "glass-subtle text-foreground hover:bg-foreground/5",
@@ -355,7 +370,7 @@ function Index() {
                   type="button"
                   onClick={() => goToPage(page + 1)}
                   disabled={page === totalPages}
-                  className="glass-subtle inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5 disabled:pointer-events-none disabled:opacity-40"
+                  className="glass-subtle hidden h-10 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5 disabled:pointer-events-none disabled:opacity-40 sm:inline-flex"
                 >
                   Suivant <ChevronRight className="size-4" />
                 </button>
