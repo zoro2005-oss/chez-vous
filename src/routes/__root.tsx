@@ -12,8 +12,10 @@ import { useEffect, type ReactNode } from "react";
 import { Heart, Home, Search } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
 import { RequestsDrawer } from "@/components/RequestsDrawer";
+import { SearchDialog } from "@/components/SearchDialog";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { MobileNav } from "@/components/MobileNav";
+import { openSearch } from "@/lib/search-store";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -181,13 +183,14 @@ function RootComponent() {
             >
               Annonces
             </Link>
-            <a
-              href="/#recherche"
+            <button
+              type="button"
+              onClick={openSearch}
               className="flex items-center gap-1.5 rounded-full px-4 py-1.5 text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
             >
               <Search className="size-3.5" />
               Rechercher
-            </a>
+            </button>
             <Link
               to="/favoris"
               className="flex items-center gap-1.5 rounded-full px-4 py-1.5 text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
@@ -198,6 +201,14 @@ function RootComponent() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={openSearch}
+              aria-label="Rechercher"
+              className="glass-subtle grid size-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground md:hidden"
+            >
+              <Search className="size-4" />
+            </button>
             <ThemeToggle />
             <RequestsDrawer />
           </div>
@@ -221,6 +232,7 @@ function RootComponent() {
       </footer>
 
       <MobileNav />
+      <SearchDialog />
       <Toaster richColors position="top-center" />
     </QueryClientProvider>
   );
