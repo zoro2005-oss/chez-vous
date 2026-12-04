@@ -252,8 +252,8 @@ function Index() {
               {results.length > 1 ? "s" : ""}
             </h2>
           </div>
-          <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-            <label className="relative">
+          <div className="flex w-full flex-wrap items-center gap-2 text-xs text-muted-foreground sm:w-auto">
+            <label className="relative w-full sm:w-auto">
               <span className="sr-only">Trier les annonces</span>
               <select
                 aria-label="Trier les annonces"
@@ -261,7 +261,7 @@ function Index() {
                 onChange={(e) =>
                   update({ sort: isSortKey(e.target.value) ? e.target.value : undefined })
                 }
-                className="field h-10 w-auto min-w-[12rem] cursor-pointer pr-8 text-xs font-semibold"
+                className="field h-10 w-full cursor-pointer pr-8 text-xs font-semibold sm:w-auto sm:min-w-[12rem]"
               >
                 {Object.entries(sortLabels).map(([key, label]) => (
                   <option key={key} value={key}>

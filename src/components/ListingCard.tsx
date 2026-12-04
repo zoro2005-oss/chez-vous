@@ -33,16 +33,18 @@ export function ListingCard({ listing, priority }: { listing: Listing; priority?
             )}
           </div>
 
-          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/30 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
-            <CalendarDays className="size-3" />
-            Disponible le {formatDate(listing.availableFrom)}
+          <span className="absolute inset-x-3 bottom-3 inline-flex w-fit max-w-[calc(100%-1.5rem)] items-center gap-1.5 rounded-full border border-white/25 bg-black/30 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+            <CalendarDays className="size-3 shrink-0" />
+            <span className="truncate">Disponible le {formatDate(listing.availableFrom)}</span>
           </span>
         </div>
 
-        <div className="space-y-3 p-4">
-          <div className="flex items-start justify-between gap-3">
+        <div className="space-y-3 p-3 sm:p-4">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
             <div className="min-w-0">
-              <h3 className="truncate font-semibold tracking-tight">{listing.title}</h3>
+              <h3 className="line-clamp-2 font-semibold tracking-tight sm:truncate">
+                {listing.title}
+              </h3>
               <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
                 <MapPin className="size-3.5 shrink-0" />
                 <span className="truncate">
@@ -50,7 +52,7 @@ export function ListingCard({ listing, priority }: { listing: Listing; priority?
                 </span>
               </p>
             </div>
-            <p className="shrink-0 text-right font-display text-xl font-semibold tracking-tight">
+            <p className="shrink-0 font-display text-xl font-semibold tracking-tight sm:text-right">
               {euro(totalRent(listing))}
               <span className="block text-[11px] font-normal tracking-normal text-muted-foreground">
                 /mois CC
@@ -58,7 +60,7 @@ export function ListingCard({ listing, priority }: { listing: Listing; priority?
             </p>
           </div>
 
-          <div className="flex items-center gap-3 border-t border-border/60 pt-3 text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border/60 pt-3 text-xs text-muted-foreground">
             <span className="flex items-center gap-1">
               <Ruler className="size-3.5" />
               {listing.surface} m²
