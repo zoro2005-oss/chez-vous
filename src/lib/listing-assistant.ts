@@ -1,4 +1,4 @@
-import { euro, formatDate, totalRent, type Listing } from "./listings";
+import { formatDate, formatFcfa, totalRent, type Listing } from "./listings";
 import { normalizeText } from "./natural-search";
 
 export type AssistantIntent =
@@ -50,7 +50,7 @@ export function answerListingQuestion(question: string, listing: Listing): Assis
   if (has(norm, /\b(caution|depot|garantie)\b/)) {
     return {
       intent: "caution",
-      answer: `Le dépôt de garantie demandé est de ${euro(listing.deposit)}. En ajoutant le premier loyer et les frais d'agence, prévoyez environ ${euro(totalRent(listing) + listing.deposit + listing.fees)} à l'entrée.`,
+      answer: `Le dépôt de garantie demandé est de ${formatFcfa(listing.deposit)}. En ajoutant le premier loyer et les frais d'agence, prévoyez environ ${formatFcfa(totalRent(listing) + listing.deposit + listing.fees)} à l'entrée.`,
     };
   }
 
@@ -58,7 +58,7 @@ export function answerListingQuestion(question: string, listing: Listing): Assis
     return {
       intent: "frais",
       answer: listing.fees
-        ? `Les frais d'agence indiqués sont de ${euro(listing.fees)}.`
+        ? `Les frais d'agence indiqués sont de ${formatFcfa(listing.fees)}.`
         : "Cette annonce ne mentionne aucun frais d'agence.",
     };
   }
@@ -66,7 +66,7 @@ export function answerListingQuestion(question: string, listing: Listing): Assis
   if (has(norm, /\b(loyer|prix|cout|charge|charges|budget|mensualite)\b/)) {
     return {
       intent: "loyer",
-      answer: `Le loyer est de ${euro(totalRent(listing))} par mois charges comprises, soit ${euro(listing.rent)} hors charges + ${euro(listing.charges)} de charges.`,
+      answer: `Le loyer est de ${formatFcfa(totalRent(listing))} par mois charges comprises, soit ${formatFcfa(listing.rent)} hors charges + ${formatFcfa(listing.charges)} de charges.`,
     };
   }
 
@@ -144,6 +144,6 @@ export function answerListingQuestion(question: string, listing: Listing): Assis
 
   return {
     intent: "general",
-    answer: `${listing.title} est un ${listing.type === "colocation" ? "logement en colocation" : listing.type} de ${listing.surface} m² à ${listing.city}, à ${euro(totalRent(listing))} par mois charges comprises, disponible le ${formatDate(listing.availableFrom)}. Posez-moi une question sur le loyer, les transports, les équipements ou la colocation.`,
+    answer: `${listing.title} est un ${listing.type === "colocation" ? "logement en colocation" : listing.type} de ${listing.surface} m² à ${listing.city}, à ${formatFcfa(totalRent(listing))} par mois charges comprises, disponible le ${formatDate(listing.availableFrom)}. Posez-moi une question sur le loyer, les transports, les équipements ou la colocation.`,
   };
 }

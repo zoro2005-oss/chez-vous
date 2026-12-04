@@ -1,4 +1,11 @@
-import { cities, typeLabels, type ListingType, type Filters } from "./listings";
+import {
+  cities,
+  fcfaFromEur,
+  formatFcfa,
+  typeLabels,
+  type ListingType,
+  type Filters,
+} from "./listings";
 import { todayISO } from "./forms";
 
 export interface NaturalSearchResult {
@@ -44,6 +51,10 @@ const STOP_WORDS = new Set([
   "euro",
   "euros",
   "eur",
+  "fcfa",
+  "cfa",
+  "franc",
+  "francs",
   "immediatement",
   "je",
   "jusqu",
@@ -127,23 +138,37 @@ function lastDayOfMonth(year: number, month: number): string {
 }
 
 function parseBudget(norm: string): number | undefined {
+  const compact = norm.replace(/(\d)\s+(?=\d)/g, "$1");
   const patterns = [
-    /\b(?:moins de|maximum|max|jusqu a|jusque|sous|budget(?: de)?|loyer(?: de| max)?)\s*(\d{3,4})\b/,
-    /\b(\d{3,4})\s*(?:euros?|eur)\b/,
-    /\bloyer\s*(?:de|a|max)?\s*(\d{3,4})\b/,
+    /\b(?:moins de|maximum|max|jusqu a|jusque|sous|budget(?: de)?|loyer(?: de| max)?)\s*(\d{3,8})\s*(fcfa|cfa|euros?|eur)?\b/,
+    /\b(\d{3,8})\s*(fcfa|cfa|euros?|eur)\b/,
+    /\bloyer\s*(?:de|a|max)?\s*(\d{3,8})\b/,
   ];
 
   for (const pattern of patterns) {
-    const match = norm.match(pattern);
+    const match = compact.match(pattern);
     const value = Number(match?.[1]);
-    if (Number.isFinite(value) && value > 0) return value;
+    const unit = match?.[2] ?? "";
+    if (Number.isFinite(value) && value > 0) {
+      if (/fcfa|cfa/.test(unit)) return value;
+      if (/euros?|eur/.test(unit)) return fcfaFromEur(value);
+      if (value >= 10000) return value;
+      if (value >= 300 && value <= 3000) return fcfaFromEur(value);
+      return value;
+    }
   }
 
-  const loose = norm.match(/\b(\d{3,4})\b/);
+  const loose = compact.match(/\b(\d{3,8})\b/);
   const value = Number(loose?.[1]);
   const looksLikeYear =
-    /\b20\d{2}\b/.test(norm) && !/(euros?|eur|budget|moins|max|sous|loyer)/.test(norm);
-  if (!looksLikeYear && Number.isFinite(value) && value >= 300 && value <= 3000) return value;
+    /\b20\d{2}\b/.test(compact) &&
+    !/(euros?|eur|fcfa|cfa|budget|moins|max|sous|loyer)/.test(compact);
+  if (!looksLikeYear && Number.isFinite(value) && value >= 10000 && value <= 10000000) {
+    return value;
+  }
+  if (!looksLikeYear && Number.isFinite(value) && value >= 300 && value <= 3000) {
+    return fcfaFromEur(value);
+  }
 
   return undefined;
 }
@@ -215,7 +240,7 @@ export function parseNaturalSearch(query: string, today = todayISO()): NaturalSe
   const maxBudget = parseBudget(norm);
   if (maxBudget) {
     filters.maxBudget = maxBudget;
-    labels.push(`Budget : ≤ ${maxBudget.toLocaleString("fr-FR")} € CC`);
+    labels.push(`Budget : ≤ ${formatFcfa(maxBudget)} CC`);
   }
 
   const furnished = /\bmeuble(?:e|s|es)?\b/.test(norm);

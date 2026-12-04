@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, BedDouble, CalendarDays, Heart, MapPin, Ruler, Users } from "lucide-react";
 import { useFavorites, toggleFavorite } from "@/lib/favorites-store";
-import { euro, formatDate, totalRent, typeLabels, type Listing } from "@/lib/listings";
+import { formatDate, formatFcfa, totalRent, typeLabels, type Listing } from "@/lib/listings";
 import { cn } from "@/lib/utils";
 
 export function ListingCard({ listing, priority }: { listing: Listing; priority?: boolean }) {
@@ -53,7 +53,7 @@ export function ListingCard({ listing, priority }: { listing: Listing; priority?
               </p>
             </div>
             <p className="shrink-0 font-display text-xl font-semibold tracking-tight sm:text-right">
-              {euro(totalRent(listing))}
+              {formatFcfa(totalRent(listing))}
               <span className="block text-[11px] font-normal tracking-normal text-muted-foreground">
                 /mois CC
               </span>

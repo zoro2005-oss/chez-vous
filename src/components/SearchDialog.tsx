@@ -12,10 +12,10 @@ import {
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import {
   filterListings,
+  formatFcfa,
   listings,
   totalRent,
   typeLabels,
-  euro,
   type Filters,
 } from "@/lib/listings";
 import { parseNaturalSearch } from "@/lib/natural-search";
@@ -110,7 +110,7 @@ export function SearchDialog() {
                     </p>
                   </div>
                   <span className="shrink-0 text-xs font-semibold text-foreground">
-                    {euro(totalRent(listing))}
+                    {formatFcfa(totalRent(listing))}
                   </span>
                 </CommandItem>
               ))}

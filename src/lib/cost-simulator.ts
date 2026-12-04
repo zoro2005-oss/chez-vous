@@ -1,4 +1,4 @@
-import type { Listing } from "./listings";
+import { fcfaFromEur, type Listing } from "./listings";
 
 export interface CostEstimateOptions {
   electricityPerM2: number;
@@ -9,12 +9,14 @@ export interface CostEstimateOptions {
 }
 
 export const DEFAULT_COST_OPTIONS: CostEstimateOptions = {
-  electricityPerM2: 0.8,
-  waterPerPerson: 18,
-  internet: 30,
-  insurance: 12,
+  electricityPerM2: fcfaFromEur(0.8),
+  waterPerPerson: fcfaFromEur(18),
+  internet: fcfaFromEur(30),
+  insurance: fcfaFromEur(12),
   occupants: 1,
 };
+
+export const DEFAULT_NET_INCOME = fcfaFromEur(2500);
 
 export interface MonthlyCostSimulation {
   rent: number;
@@ -33,10 +35,13 @@ export interface MonthlyCostSimulation {
 /** Estime le coût mensuel réel et le salaire recommandé (règle des 33 %). */
 export function estimateMonthlyCost(
   listing: Pick<Listing, "rent" | "charges" | "surface">,
-  netIncome = 2500,
+  netIncome = DEFAULT_NET_INCOME,
   options: CostEstimateOptions = DEFAULT_COST_OPTIONS,
 ): MonthlyCostSimulation {
-  const electricity = Math.max(15, Math.round(listing.surface * options.electricityPerM2));
+  const electricity = Math.max(
+    fcfaFromEur(15),
+    Math.round(listing.surface * options.electricityPerM2),
+  );
   const water = Math.round(options.waterPerPerson * Math.max(1, options.occupants));
   const total =
     listing.rent + listing.charges + electricity + water + options.internet + options.insurance;

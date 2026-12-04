@@ -34,8 +34,8 @@ export const applicationSchema = z.object({
   income: z
     .string()
     .trim()
-    .regex(/^\d+$/, { message: "Montant en euros, chiffres uniquement" })
-    .refine((v) => Number(v) > 0 && Number(v) < 1000000, { message: "Montant invalide" }),
+    .regex(/^\d+$/, { message: "Montant en FCFA, chiffres uniquement" })
+    .refine((v) => Number(v) > 0 && Number(v) < 100000000, { message: "Montant invalide" }),
   guarantor: z.string().min(1, { message: "Précisez votre garant" }),
   moveIn: z
     .string()

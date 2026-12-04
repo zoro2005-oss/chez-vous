@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterListings, listings, sortListings, totalRent } from "@/lib/listings";
+import { fcfaFromEur, filterListings, listings, sortListings, totalRent } from "@/lib/listings";
 
 describe("filterListings", () => {
   it("filters by city", () => {
@@ -15,9 +15,10 @@ describe("filterListings", () => {
   });
 
   it("filters by total budget including charges", () => {
-    const result = filterListings(listings, { maxBudget: 700 });
+    const budget = fcfaFromEur(700);
+    const result = filterListings(listings, { maxBudget: budget });
     expect(result.length).toBeGreaterThan(0);
-    expect(result.every((listing) => totalRent(listing) <= 700)).toBe(true);
+    expect(result.every((listing) => totalRent(listing) <= budget)).toBe(true);
   });
 
   it("filters by availability date", () => {

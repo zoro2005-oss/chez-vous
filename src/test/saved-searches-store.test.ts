@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { listings, type Filters } from "@/lib/listings";
+import { fcfaFromEur, formatFcfa, listings, type Filters } from "@/lib/listings";
 import type { SavedSearch } from "@/lib/saved-searches-store";
 
 function readStored(): SavedSearch[] {
@@ -90,7 +90,12 @@ describe("saved searches store", () => {
     const { describeFilters } = await import("@/lib/saved-searches-store");
     expect(describeFilters({})).toBe("Toutes les annonces");
     expect(
-      describeFilters({ city: "Paris", type: "studio", maxBudget: 900, furnished: true }),
-    ).toContain("Paris · Studio · ≤ 900 € CC · meublé");
+      describeFilters({
+        city: "Paris",
+        type: "studio",
+        maxBudget: fcfaFromEur(900),
+        furnished: true,
+      }),
+    ).toContain(`Paris · Studio · ≤ ${formatFcfa(fcfaFromEur(900))} CC · meublé`);
   });
 });

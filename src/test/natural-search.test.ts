@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { fcfaFromEur } from "@/lib/listings";
 import { normalizeText, parseNaturalSearch } from "@/lib/natural-search";
 
 const TODAY = "2026-12-03";
@@ -11,14 +12,19 @@ describe("normalizeText", () => {
 
 describe("parseNaturalSearch", () => {
   it("détecte ville, type, budget et meublé", () => {
-    const result = parseNaturalSearch("studio meublé à Paris moins de 900 €", TODAY);
+    const result = parseNaturalSearch("studio meublé à Paris moins de 590000 FCFA", TODAY);
     expect(result.filters).toMatchObject({
       city: "Paris",
       type: "studio",
-      maxBudget: 900,
+      maxBudget: 590000,
       furnished: true,
     });
     expect(result.filters.q).toBeUndefined();
+  });
+
+  it("convertit encore un budget saisi en euros", () => {
+    const result = parseNaturalSearch("studio à Paris moins de 900 €", TODAY);
+    expect(result.filters.maxBudget).toBe(fcfaFromEur(900));
   });
 
   it("détecte une colocation et une ville", () => {
@@ -33,8 +39,8 @@ describe("parseNaturalSearch", () => {
   });
 
   it("détecte un budget seul avec une ville", () => {
-    const result = parseNaturalSearch("moins de 600 € à Lille", TODAY);
-    expect(result.filters).toEqual({ city: "Lille", maxBudget: 600 });
+    const result = parseNaturalSearch("moins de 400000 FCFA à Lille", TODAY);
+    expect(result.filters).toEqual({ city: "Lille", maxBudget: 400000 });
   });
 
   it("conserve les mots-clés non reconnus", () => {

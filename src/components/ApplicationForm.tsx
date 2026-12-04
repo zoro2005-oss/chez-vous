@@ -101,9 +101,9 @@ export function ApplicationForm({ listing, onDone }: { listing: Listing; onDone?
               <option>Retraité·e</option>
             </select>
           </Field>
-          {text("income", "Revenus nets mensuels (€)", {
+          {text("income", "Revenus nets mensuels (FCFA)", {
             inputMode: "numeric",
-            placeholder: "2400",
+            placeholder: "1600000",
           })}
         </div>
       </fieldset>

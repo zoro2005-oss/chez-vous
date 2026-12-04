@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import {
   cities,
   filterListings,
+  formatFcfa,
   isSortKey,
   listings,
   sortLabels,
@@ -166,7 +167,7 @@ function Index() {
                   Loyer moyen
                 </p>
                 <p className="font-display text-xl font-semibold">
-                  {averageRent} €
+                  {formatFcfa(averageRent)}
                   <span className="text-xs font-normal text-muted-foreground"> /mois</span>
                 </p>
               </div>
@@ -215,9 +216,9 @@ function Index() {
               className={fieldCls}
             >
               <option value="">Tous les budgets</option>
-              {[500, 700, 900, 1100, 1300, 1500].map((b) => (
+              {[300000, 450000, 600000, 750000, 900000, 1100000].map((b) => (
                 <option key={b} value={b}>
-                  ≤ {b} € CC
+                  ≤ {formatFcfa(b)} CC
                 </option>
               ))}
             </select>

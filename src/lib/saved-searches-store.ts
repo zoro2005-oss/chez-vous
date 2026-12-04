@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { filterListings, typeLabels, type Filters, type Listing } from "./listings";
+import { filterListings, formatFcfa, typeLabels, type Filters, type Listing } from "./listings";
 
 const KEY = "nido:saved-searches";
 const listeners = new Set<() => void>();
@@ -121,7 +121,7 @@ export function describeFilters(filters: Filters): string {
     const typeLabel = Object.entries(typeLabels).find(([key]) => key === filters.type)?.[1];
     parts.push(typeLabel ?? filters.type);
   }
-  if (filters.maxBudget) parts.push(`≤ ${filters.maxBudget} € CC`);
+  if (filters.maxBudget) parts.push(`≤ ${formatFcfa(filters.maxBudget)} CC`);
   if (filters.availableBy) parts.push(`avant le ${filters.availableBy}`);
   if (filters.furnished) parts.push("meublé");
   return parts.length > 0 ? parts.join(" · ") : "Toutes les annonces";

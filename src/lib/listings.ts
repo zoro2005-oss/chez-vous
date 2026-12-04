@@ -30,6 +30,12 @@ export interface Listing {
   roommates?: Roommate[];
 }
 
+export const EUR_TO_FCFA = 655.957;
+
+export const fcfaFromEur = (amount: number) => Math.round(amount * EUR_TO_FCFA);
+
+export const formatFcfa = (amount: number) => `${Math.round(amount).toLocaleString("fr-FR")} FCFA`;
+
 const I = {
   studio: "/img/studio.jpg",
   salon: "/img/salon.jpg",
@@ -38,7 +44,7 @@ const I = {
   facade: "/img/facade.jpg",
 };
 
-export const listings: Listing[] = [
+const listingsEur: Listing[] = [
   {
     id: "studio-marais-paris",
     title: "Studio lumineux au cœur du Marais",
@@ -508,6 +514,14 @@ export const listings: Listing[] = [
   },
 ];
 
+export const listings: Listing[] = listingsEur.map((listing) => ({
+  ...listing,
+  rent: fcfaFromEur(listing.rent),
+  charges: fcfaFromEur(listing.charges),
+  deposit: fcfaFromEur(listing.deposit),
+  fees: fcfaFromEur(listing.fees),
+}));
+
 export const cities = Array.from(new Set(listings.map((l) => l.city))).sort();
 
 export const typeLabels: Record<ListingType, string> = {
@@ -526,8 +540,6 @@ export const formatDate = (iso: string) =>
     month: "long",
     year: "numeric",
   });
-
-export const euro = (n: number) => `${n.toLocaleString("fr-FR")} €`;
 
 export type SortKey = "recommande" | "price-asc" | "price-desc" | "surface-desc" | "available-asc";
 

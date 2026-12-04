@@ -18,7 +18,7 @@ import { ApplicationForm } from "@/components/ApplicationForm";
 import { CostSimulator } from "@/components/CostSimulator";
 import { ListingAssistant } from "@/components/ListingAssistant";
 import { toggleFavorite, useFavorites } from "@/lib/favorites-store";
-import { euro, formatDate, getListing, totalRent, typeLabels } from "@/lib/listings";
+import { formatDate, formatFcfa, getListing, totalRent, typeLabels } from "@/lib/listings";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/annonces/$id")({
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/annonces/$id")({
       return {
         meta: [{ title: "Annonce introuvable — Nido" }, { name: "robots", content: "noindex" }],
       };
-    const title = `${l.title} — ${euro(totalRent(l))} CC | Nido`;
+    const title = `${l.title} — ${formatFcfa(totalRent(l))} CC | Nido`;
     const desc = `${typeLabels[l.type]} ${l.surface} m² à ${l.city} (${l.district}), disponible le ${formatDate(l.availableFrom)}.`;
     return {
       meta: [
@@ -278,7 +278,7 @@ function ListingPage() {
         <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
           <div className="glass-strong rounded-[2rem] p-6">
             <p className="font-display text-4xl font-semibold tracking-tight">
-              {euro(totalRent(l))}
+              {formatFcfa(totalRent(l))}
               <span className="text-base font-normal tracking-normal text-muted-foreground">
                 {" "}
                 /mois
@@ -287,10 +287,10 @@ function ListingPage() {
             <p className="text-sm text-muted-foreground">charges comprises</p>
             <dl className="mt-4 space-y-2 border-t border-border/60 pt-4 text-sm">
               {[
-                ["Loyer hors charges", euro(l.rent)],
-                ["Charges (provision)", euro(l.charges)],
-                ["Dépôt de garantie", euro(l.deposit)],
-                ["Frais d'agence", l.fees ? euro(l.fees) : "Aucun"],
+                ["Loyer hors charges", formatFcfa(l.rent)],
+                ["Charges (provision)", formatFcfa(l.charges)],
+                ["Dépôt de garantie", formatFcfa(l.deposit)],
+                ["Frais d'agence", l.fees ? formatFcfa(l.fees) : "Aucun"],
               ].map(([k, v]) => (
                 <div key={k} className="flex justify-between">
                   <dt className="text-muted-foreground">{k}</dt>
@@ -299,7 +299,7 @@ function ListingPage() {
               ))}
               <div className="flex justify-between border-t border-border/60 pt-2 font-semibold">
                 <dt>À prévoir à l'entrée</dt>
-                <dd>{euro(totalRent(l) + l.deposit + l.fees)}</dd>
+                <dd>{formatFcfa(totalRent(l) + l.deposit + l.fees)}</dd>
               </div>
             </dl>
           </div>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { answerListingQuestion } from "@/lib/listing-assistant";
-import { euro, getListing, totalRent } from "@/lib/listings";
+import { formatFcfa, getListing, totalRent } from "@/lib/listings";
 
 const studio = getListing("studio-marais-paris");
 const coloc = getListing("coloc-chartrons-bordeaux");
@@ -11,7 +11,7 @@ describe("assistant local", () => {
   it("répond sur le loyer et les charges", () => {
     const result = answerListingQuestion("Quel est le loyer ?", studio);
     expect(result.intent).toBe("loyer");
-    expect(result.answer).toContain(euro(totalRent(studio)));
+    expect(result.answer).toContain(formatFcfa(totalRent(studio)));
   });
 
   it("répond sur la disponibilité", () => {
@@ -35,7 +35,7 @@ describe("assistant local", () => {
   it("répond sur la caution", () => {
     const result = answerListingQuestion("Quelle caution faut-il ?", studio);
     expect(result.intent).toBe("caution");
-    expect(result.answer).toContain(euro(studio.deposit));
+    expect(result.answer).toContain(formatFcfa(studio.deposit));
   });
 
   it("présente les colocataires d'une colocation", () => {

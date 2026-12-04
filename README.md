@@ -61,7 +61,7 @@ Les filtres sont stockés dans les paramètres de recherche de l'URL de la page 
 | `q`           | Recherche dans le titre, la ville et le quartier     |
 | `city`        | Ville                                                |
 | `type`        | Type de bien (`studio`, `appartement`, `colocation`) |
-| `maxBudget`   | Loyer maximum charges comprises                      |
+| `maxBudget`   | Loyer maximum charges comprises, en FCFA             |
 | `availableBy` | Disponible avant une date                            |
 | `furnished`   | Meublé uniquement                                    |
 | `sort`        | Ordre de tri                                         |
@@ -77,7 +77,7 @@ L'interface affiche des **chips de filtres actifs** avec suppression individuell
 
 ### Recherche en langage naturel
 
-- Zone de recherche libre sur l'accueil : « studio meublé à Paris moins de 900 € disponible en janvier ».
+- Zone de recherche libre sur l'accueil : « studio meublé à Paris moins de 590 000 FCFA disponible en janvier ».
 - Parsing **100 % local** dans `src/lib/natural-search.ts`, sans IA ni appel réseau.
 - Détection des villes, types de biens, budgets, meublé et disponibilités (mois, année, date ISO, « immédiatement »).
 - Les mots non reconnus deviennent des mots-clés (`q`) et les critères reconnus sont affichés sous forme de chips.
