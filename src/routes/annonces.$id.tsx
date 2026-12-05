@@ -115,7 +115,7 @@ function ListingPage() {
       {/* Galerie */}
       <div className="grid gap-3 lg:grid-cols-[3fr_1fr]">
         <div className="glass overflow-hidden rounded-[2rem] p-2">
-          <div className="aspect-[3/2] overflow-hidden rounded-[1.5rem] bg-muted lg:aspect-auto lg:h-full lg:min-h-[28rem]">
+          <div className="aspect-[3/2] overflow-hidden rounded-[1.5rem] bg-muted">
             <img
               key={active}
               src={l.images[active]}
@@ -127,7 +127,7 @@ function ListingPage() {
             />
           </div>
         </div>
-        <div className="flex gap-3 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
+        <div className="flex gap-3 overflow-x-auto pb-1 lg:grid lg:grid-cols-2 lg:content-start lg:overflow-visible">
           {l.images.map((src, i) => (
             <button
               key={i}
